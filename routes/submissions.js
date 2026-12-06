@@ -3,7 +3,6 @@ const {
     createSubmission,
     getAllSubmissions,
     reviewSubmission,
-    deleteSubmission,
 } = require('../database/database');
 
 const router = express.Router();
@@ -156,19 +155,6 @@ router.patch('/:id/review', (req, res) => {
     }
 
     res.json(updated);
-});
-
-router.delete('/:id', (req, res) => {
-  const id = parseId(req.params.id);
-  if (!id) {
-    return res.status(400).json({ error: 'Submission ID must be a positive whole number.' });
-  }
-
-  if (!deleteSubmission(id)) {
-    return res.status(404).json({ error: `Submission ${id} was not found.` });
-  }
-
-  res.status(204).end();
 });
 
 module.exports = router;

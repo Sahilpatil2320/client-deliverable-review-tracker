@@ -41,8 +41,6 @@ const selectByIdStatement = db.prepare(`
   SELECT ${columns} FROM submissions WHERE id = ?
 `);
 
-const deleteStatement = db.prepare('DELETE FROM submissions WHERE id = ?');
-
 const updateReviewStatement = db.prepare(`
   UPDATE submissions SET status = ?, feedback = ?, updated_at = ? WHERE id = ?
 `);
@@ -59,10 +57,6 @@ function createSubmission({ projectTitle, githubUrl, summary }) {
   const now = new Date().toISOString();
   const result = insertStatement.run(projectTitle, githubUrl, summary, now, now);
   return getSubmissionById(result.lastInsertRowid);
-}
-
-function deleteSubmission(id) {
-  return deleteStatement.run(id).changes > 0;
 }
 
 function reviewSubmission(id, { status, feedback }) {
