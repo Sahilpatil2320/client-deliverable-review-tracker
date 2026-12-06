@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Work · Deliverable Review</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f3a5f'/%3E%3C/svg%3E">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand">Deliverable Review</a>
+            <nav class="main-nav" aria-label="Main">
+                <a href="/" aria-current="page">Submit work</a>
+                <a href="/reviewer.html">Review queue</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <div class="page-heading">
+            <h1>Submit a deliverable</h1>
+            <p>Share a GitHub repository with the review team. New submissions start as Pending.</p>
+        </div>
+
+        <div class="developer-layout">
+            <section class="panel" aria-labelledby="form-title">
+                <h2 id="form-title" class="panel-title">New submission</h2>
+
+                <form id="submission-form" novalidate>
+                    <div class="field">
+                        <label for="projectTitle">Project title</label>
+                        <input id="projectTitle" name="projectTitle" type="text" maxlength="120" autocomplete="off"
+                            aria-describedby="projectTitle-error" required>
+                        <p class="field-error" id="projectTitle-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="githubUrl">GitHub repository URL</label>
+                        <input id="githubUrl" name="githubUrl" type="url" maxlength="200"
+                            placeholder="https://github.com/owner/repository" autocomplete="off" spellcheck="false"
+                            aria-describedby="githubUrl-hint githubUrl-error" required>
+                        <p class="field-hint" id="githubUrl-hint">Link to the repository itself, not a branch, file or
+                            profile.</p>
+                        <p class="field-error" id="githubUrl-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="summary">Summary</label>
+                        <textarea id="summary" name="summary" rows="5" maxlength="500"
+                            aria-describedby="summary-error summary-count" required></textarea>
+                        <div class="field-footer">
+                            <p class="field-error" id="summary-error"></p>
+                            <span class="char-count" id="summary-count">0 / 500</span>
+                        </div>
+                    </div>
+
+                    <div class="form-message" id="form-message" role="status" aria-live="polite" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="button button-primary" id="submit-button">Submit for
+                            review</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel" aria-labelledby="list-title">
+                <div class="panel-header">
+                    <h2 id="list-title" class="panel-title">Submissions</h2>
+                    <span class="panel-count" id="submission-count"></span>
+                </div>
+                <div id="submission-list" aria-live="polite">
+                    <p class="list-status">Loading submissions…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/developer.js"></script>
+</body>
+
+</html>
