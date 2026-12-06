@@ -16,7 +16,6 @@ Deliverable links are shared in chat, and nobody can tell which ones are pending
 - Client-side and server-side validation, including strict GitHub repository URL checks
 - Loading, success, error and empty states
 - Responsive layout for desktop, tablet and mobile
-- Optional delete action on the reviewer page (extra, beyond the three required endpoints)
 
 ## Tech stack
 
@@ -77,7 +76,6 @@ On first start the database is created with three demo submissions. To reset it,
 | POST | `/api/submissions` | Create a submission. Body: `projectTitle`, `githubUrl`, `summary`. Status is set to Pending. Returns 201. |
 | GET | `/api/submissions` | List all submissions, newest first. |
 | PATCH | `/api/submissions/:id/review` | Body: `status` (`Approved` or `Changes Requested`) and `feedback` (required for Changes Requested). Returns the updated record. |
-| DELETE | `/api/submissions/:id` | Extra endpoint. Deletes a submission. Returns 204. |
 
 Errors return JSON: 400 for validation failures (with per-field messages), 404 for unknown IDs, 500 for unexpected errors.
 
@@ -123,4 +121,4 @@ A single SQLite table, `submissions`, stored in `database/tracker.db` (ignored b
 - There is no login: anyone can use the developer and reviewer pages, and the developer page lists all submissions.
 - The app checks that a URL has the form `github.com/owner/repository`, but does not check that the repository exists.
 - A reviewer can change a previous decision, and the earlier feedback is overwritten (no review history).
-- The delete action is permanent.
+- Submissions cannot be edited or deleted after they are created.
