@@ -68,6 +68,13 @@ Tested locally on 5-6 December 2026. Node.js v22.20.0, Windows, Chrome. API test
 | 30 | Mobile layout | 400px width, both pages | Stacked layout, no overflow | Correct | Pass |
 | 31 | Console | Both pages | No errors | No errors | Pass |
 
+## Web3 extension
+
+| # | Test case | Input / action | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| 32 | Record approval on chain | Approve with Hardhat node running | `txHash` saved and shown on both pages | `0x4aeb3388...` shown on both pages | Pass |
+| 33 | Node not running | Approve with node stopped | Approval saved, `txHash` null, no crash | Approval saved, `txHash` null | Pass |
+
 ## Bugs found and fixed
 
 ### Bug 1: Approve shown on already-approved submissions
@@ -83,3 +90,10 @@ Tested locally on 5-6 December 2026. Node.js v22.20.0, Windows, Chrome. API test
 - **Root cause:** The server crashed on a missing module when `server.js` was saved before `routes/submissions.js` existed. `node --watch` did not restart when the file was added later.
 - **Fix:** Restarted the server. The test helper was also changed to report connection failures.
 - **Retest:** POST tests 1-8 pass.
+
+### Bug 3: txHash missing from the API response
+
+- **Symptom:** Approved records had no `txHash` field at all.
+- **Root cause:** The `columns` constant in `database.js` was missing `tx_hash AS txHash`.
+- **Fix:** Added the column alias.
+- **Retest:** Test 32 passes.

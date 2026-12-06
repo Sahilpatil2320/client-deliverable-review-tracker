@@ -96,6 +96,15 @@ function createSubmissionItem(submission) {
         item.append(feedback);
     }
 
+    if (submission.txHash) {
+        const chain = createElement('div', 'feedback');
+        chain.append(
+            createElement('p', 'feedback-label', 'Blockchain transaction ID'),
+            createElement('p', 'feedback-text tx-hash', submission.txHash)
+        );
+        item.append(chain);
+    }
+
     let meta = `Submitted ${formatDate(submission.createdAt)}`;
     if (submission.updatedAt !== submission.createdAt) {
         meta += ` · Reviewed ${formatDate(submission.updatedAt)}`;

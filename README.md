@@ -16,6 +16,7 @@ Deliverable links are shared in chat, and nobody can tell which ones are pending
 - Client-side and server-side validation, including strict GitHub repository URL checks
 - Loading, success, error and empty states
 - Responsive layout for desktop, tablet and mobile
+- Optional Web3 extension: when a submission is approved, a SHA-256 hash of it is recorded on a local Hardhat blockchain and the transaction ID is shown on both pages
 
 ## Tech stack
 
@@ -42,6 +43,8 @@ client-deliverable-review-tracker/
 ├── server.js
 ├── package.json
 ├── README.md
+├── hardhat.config.js
+├── blockchain.js
 └── TEST_LOG.md
 ```
 
@@ -93,6 +96,7 @@ A single SQLite table, `submissions`, stored in `database/tracker.db` (ignored b
 | feedback | TEXT |
 | created_at | TEXT (ISO timestamp) |
 | updated_at | TEXT (ISO timestamp) |
+| tx_hash | TEXT (transaction ID of the approval, optional) |
 
 ## How to test
 
@@ -116,9 +120,23 @@ A single SQLite table, `submissions`, stored in `database/tracker.db` (ignored b
 1. Stop the server with Ctrl+C and start it again with `npm start`.
 2. Reload either page: all submissions, statuses and feedback are still there.
 
+## Optional Web3 extension
+
+Approving a submission records its SHA-256 hash as a transaction on a local Hardhat node, and the transaction ID is stored in the `tx_hash` column and shown on both pages.
+
+To use it, run the local chain in a second terminal before approving:
+
+```bash
+npx hardhat node
+```
+
+If the node is not running, approvals still work, but no transaction ID is recorded. The app does not depend on the blockchain.
+
 ## Known limitations
 
 - There is no login: anyone can use the developer and reviewer pages, and the developer page lists all submissions.
 - The app checks that a URL has the form `github.com/owner/repository`, but does not check that the repository exists.
 - A reviewer can change a previous decision, and the earlier feedback is overwritten (no review history).
 - Submissions cannot be edited or deleted after they are created.
+- The local Hardhat chain resets when the node restarts, so stored transaction IDs from earlier runs no longer exist on the chain.
+- The demo submissions have no transaction ID until they are approved while the node is running.

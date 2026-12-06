@@ -3,9 +3,11 @@ const {
     createSubmission,
     getAllSubmissions,
     reviewSubmission,
+    saveTxHash,
 } = require('../database/database');
 
 const router = express.Router();
+const { recordApproval } = require('../blockchain');
 
 const TITLE_MAX_LENGTH = 120;
 const SUMMARY_MAX_LENGTH = 500;
@@ -138,23 +140,32 @@ router.post('/', (req, res) => {
     res.status(201).json(submission);
 });
 
-router.patch('/:id/review', (req, res) => {
+router.patch('/:id/review', async (req, res, next) => {
+  try {
     const id = parseId(req.params.id);
     if (!id) {
-        return res.status(400).json({ error: 'Submission ID must be a positive whole number.' });
+      return res.status(400).json({ error: 'Submission ID must be a positive whole number.' });
     }
 
     const { errors, values } = validateReview(req.body ?? {});
     if (errors) {
-        return res.status(400).json({ error: 'Please correct the highlighted fields.', fields: errors });
+      return res.status(400).json({ error: 'Please correct the highlighted fields.', fields: errors });
     }
 
-    const updated = reviewSubmission(id, values);
+    let updated = reviewSubmission(id, values);
     if (!updated) {
-        return res.status(404).json({ error: `Submission ${id} was not found.` });
+      return res.status(404).json({ error: `Submission ${id} was not found.` });
+    }
+
+    if (updated.status === 'Approved') {
+      const record = await recordApproval(updated);
+      if (record) updated = saveTxHash(id, record.txHash);
     }
 
     res.json(updated);
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;

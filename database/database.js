@@ -20,6 +20,11 @@ db.exec(`
   )
 `);
 
+const existingColumns = db.prepare('PRAGMA table_info(submissions)').all().map((c) => c.name);
+if (!existingColumns.includes('tx_hash')) {
+  db.exec('ALTER TABLE submissions ADD COLUMN tx_hash TEXT');
+}
+
 if (isNewDatabase) {
   const daysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString();
   const insertDemo = db.prepare(`
@@ -44,6 +49,7 @@ const columns = `
   summary,
   status,
   feedback,
+  tx_hash       AS txHash,
   created_at    AS createdAt,
   updated_at    AS updatedAt
 `;
@@ -62,8 +68,10 @@ const selectByIdStatement = db.prepare(`
 `);
 
 const updateReviewStatement = db.prepare(`
-  UPDATE submissions SET status = ?, feedback = ?, updated_at = ? WHERE id = ?
+  UPDATE submissions SET status = ?, feedback = ?, updated_at = ?, tx_hash = NULL WHERE id = ?
 `);
+
+const updateTxStatement = db.prepare('UPDATE submissions SET tx_hash = ? WHERE id = ?');
 
 function getSubmissionById(id) {
   return selectByIdStatement.get(id) ?? null;
@@ -84,9 +92,15 @@ function reviewSubmission(id, { status, feedback }) {
   return result.changes === 0 ? null : getSubmissionById(id);
 }
 
+function saveTxHash(id, txHash) {
+  updateTxStatement.run(txHash, id);
+  return getSubmissionById(id);
+}
+
 module.exports = {
   getAllSubmissions,
   getSubmissionById,
   createSubmission,
   reviewSubmission,
+  saveTxHash,
 };

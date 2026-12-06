@@ -818,3 +818,9 @@ textarea {
     flex: 1;
   }
 }
+
+.tx-hash {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}

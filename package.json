@@ -20,6 +20,10 @@
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
+    "ethers": "^6.17.0",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "hardhat": "^2.30.0"
   }
 }
