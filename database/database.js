@@ -75,5 +75,4 @@ module.exports = {
   getSubmissionById,
   createSubmission,
   reviewSubmission,
-  deleteSubmission,
 };
