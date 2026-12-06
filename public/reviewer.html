@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Queue · Deliverable Review</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f3a5f'/%3E%3C/svg%3E">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand">Deliverable Review</a>
+            <nav class="main-nav" aria-label="Main">
+                <a href="/">Submit work</a>
+                <a href="/reviewer.html" aria-current="page">Review queue</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <div class="page-heading">
+            <h1>Review queue</h1>
+            <p>Open each repository, then approve it or request changes with feedback.</p>
+        </div>
+
+        <section class="stats" aria-label="Summary">
+            <div class="stat">
+                <p class="stat-label">Total submissions</p>
+                <p class="stat-value" id="stat-total">0</p>
+            </div>
+            <div class="stat is-pending">
+                <p class="stat-label">Pending</p>
+                <p class="stat-value" id="stat-pending">0</p>
+            </div>
+            <div class="stat is-approved">
+                <p class="stat-label">Approved</p>
+                <p class="stat-value" id="stat-approved">0</p>
+            </div>
+            <div class="stat is-changes">
+                <p class="stat-label">Changes requested</p>
+                <p class="stat-value" id="stat-changes">0</p>
+            </div>
+        </section>
+
+        <section class="panel reviewer-layout" aria-labelledby="queue-title">
+            <div class="panel-header">
+                <h2 id="queue-title" class="panel-title">Submissions</h2>
+            </div>
+            <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+            <div id="submission-list" aria-live="polite">
+                <p class="list-status">Loading submissions…</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/reviewer.js"></script>
+</body>
+
+</html>
