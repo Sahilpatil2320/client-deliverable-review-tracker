@@ -1,6 +1,6 @@
 # Test Log
 
-Tested locally on 5-6 December 2026. Node.js v22.20.0, Windows, Chrome. API tests used PowerShell (`Invoke-RestMethod` and `curl.exe`). UI tests were done in the browser with DevTools open.
+Tested locally on 5-7 December 2026. Node.js v22.20.0, Windows, Chrome. API tests used PowerShell (`Invoke-RestMethod` and `curl.exe`). UI tests were done in the browser with DevTools open.
 
 ## Backend: POST /api/submissions
 
@@ -74,6 +74,13 @@ Tested locally on 5-6 December 2026. Node.js v22.20.0, Windows, Chrome. API test
 |---|---|---|---|---|---|
 | 32 | Record approval on chain | Approve with Hardhat node running | `txHash` saved and shown on both pages | `0x4aeb3388...` shown on both pages | Pass |
 | 33 | Node not running | Approve with node stopped | Approval saved, `txHash` null, no crash | Approval saved, `txHash` null | Pass |
+
+## Demo data and fresh install
+
+| # | Test case | Input / action | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| 34 | Demo data on first run | Delete `database/tracker.db`, start server | 3 records: Pending, Approved, Changes Requested | 3 records shown, stats 3 / 1 / 1 / 1 | Pass |
+| 35 | Fresh clone install | Clone repo, `npm install`, `npm start` | Installs without errors, server starts, demo data shown | Server started, 3 demo records shown | Pass |
 
 ## Bugs found and fixed
 
