@@ -63,6 +63,8 @@ npm start
 
 The database file (`database/tracker.db`) is created automatically on first start. For auto-restart while developing, use `npm run dev`.
 
+On first start the database is created with three demo submissions. To reset it, stop the server and delete `database/tracker.db`.
+
 ## Application URLs
 
 - Developer page: http://localhost:3000

@@ -1,7 +1,10 @@
+const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 
-const db = new Database(path.join(__dirname, 'tracker.db'));
+const dbPath = path.join(__dirname, 'tracker.db');
+const isNewDatabase = !fs.existsSync(dbPath);
+const db = new Database(dbPath);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS submissions (
@@ -16,6 +19,23 @@ db.exec(`
     updated_at    TEXT NOT NULL
   )
 `);
+
+if (isNewDatabase) {
+  const daysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString();
+  const insertDemo = db.prepare(`
+    INSERT INTO submissions
+      (project_title, github_url, summary, status, feedback, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  const demoData = [
+    ['Inventory Dashboard', 'https://github.com/nodejs/node', 'Stock tracking dashboard with low-stock alerts.', 'Pending', null, daysAgo(1), daysAgo(1)],
+    ['Customer Portal', 'https://github.com/expressjs/cors', 'Login and account pages for the customer portal.', 'Approved', null, daysAgo(3), daysAgo(2)],
+    ['Order API', 'https://github.com/expressjs/express', 'REST API for order processing.', 'Changes Requested', 'Add setup instructions to the README and handle empty form input.', daysAgo(4), daysAgo(3)],
+  ];
+
+  db.transaction((rows) => rows.forEach((row) => insertDemo.run(...row)))(demoData);
+}
 
 const columns = `
   id,
