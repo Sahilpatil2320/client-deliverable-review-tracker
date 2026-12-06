@@ -177,7 +177,52 @@ function createReviewControls(submission) {
         }
     });
 
-    wrapper.append(actions, form, errorLine);
+    const deleteButton = createElement('button', 'button button-delete', 'Delete');
+    deleteButton.type = 'button';
+    actions.append(deleteButton);
+
+    const confirmRow = createElement('div', 'delete-confirm');
+    confirmRow.hidden = true;
+    const confirmDelete = createElement('button', 'button button-danger', 'Yes, delete');
+    confirmDelete.type = 'button';
+    const keepButton = createElement('button', 'button button-secondary', 'Keep');
+    keepButton.type = 'button';
+    confirmRow.append(
+        createElement('span', 'delete-confirm-text', 'Delete this submission permanently?'),
+        confirmDelete,
+        keepButton
+    );
+
+    deleteButton.addEventListener('click', () => {
+        errorLine.hidden = true;
+        form.hidden = true;
+        actions.hidden = true;
+        confirmRow.hidden = false;
+    });
+
+    keepButton.addEventListener('click', () => {
+        confirmRow.hidden = true;
+        actions.hidden = false;
+    });
+
+    confirmDelete.addEventListener('click', async () => {
+        confirmDelete.disabled = true;
+        keepButton.disabled = true;
+        confirmDelete.classList.add('is-loading');
+        try {
+            await apiRequest(`/api/submissions/${submission.id}`, { method: 'DELETE' });
+            submissions = submissions.filter((item) => item.id !== submission.id);
+            render();
+            showToast('success', `"${submission.projectTitle}" was deleted.`);
+        } catch (error) {
+            confirmDelete.disabled = false;
+            keepButton.disabled = false;
+            confirmDelete.classList.remove('is-loading');
+            showError(error.message);
+        }
+    });
+
+    wrapper.append(actions, confirmRow, form, errorLine);
     return wrapper;
 }
 
