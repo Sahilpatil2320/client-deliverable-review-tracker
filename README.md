@@ -132,6 +132,8 @@ npx hardhat node
 
 If the node is not running, approvals still work, but no transaction ID is recorded. The app does not depend on the blockchain.
 
+If approvals show no transaction ID, check that `npx hardhat node` is still running in its own terminal. Items approved before the node was started will not have an ID, so click Request changes and then Approve again to record one.
+
 ## Known limitations
 
 - There is no login: anyone can use the developer and reviewer pages, and the developer page lists all submissions.
