@@ -97,3 +97,10 @@ Tested locally on 5-6 December 2026. Node.js v22.20.0, Windows, Chrome. API test
 - **Root cause:** The `columns` constant in `database.js` was missing `tx_hash AS txHash`.
 - **Fix:** Added the column alias.
 - **Retest:** Test 32 passes.
+
+### Bug 4: npm install failed on a fresh clone
+
+- **Symptom:** `npm install` on a fresh clone failed with `node-gyp` errors ("Could not find any Visual Studio installation"), and `npm start` then failed with "Cannot find module 'express'".
+- **Root cause:** `better-sqlite3@13.2.0` had no usable prebuilt Windows binary, so npm tried to compile it from source, which needs Visual Studio C++ tools.
+- **Fix:** Pinned `better-sqlite3` to v12, which installs a prebuilt binary.
+- **Retest:** A fresh clone from the pushed commit installs, starts and shows the 3 demo records.
